@@ -1,0 +1,19 @@
+{
+    "total_requests": 50,
+    "successful": 50,
+    "failed": 0,
+    "status_codes": {
+        "200": 50
+    },
+    "unique_request_ids": 50,
+    "unique_predictions": 1,
+    "singleflight_leaders": 1,
+    "singleflight_followers": 49,
+    "batcher_submissions": 1,
+    "model_calls": 1,
+    "cache_hits": 0,
+    "cache_misses": 50,
+    "duration_s": 0.24649700010195374,
+    "throughput": 202.8422251764503,
+    "inference_input_reduction_pct": 98.0
+}

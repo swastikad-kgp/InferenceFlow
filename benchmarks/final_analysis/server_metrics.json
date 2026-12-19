@@ -1,0 +1,137 @@
+﻿{
+    "uptime_seconds":  488.9249407998286,
+    "counters":  {
+                     "warmup_models_completed_total":  1,
+                     "requests_total":  2520,
+                     "baseline_requests_total":  1260,
+                     "baseline_model_calls_total":  1260,
+                     "requests_successful":  2520,
+                     "baseline_requests_successful":  1260,
+                     "http_status_200_total":  2520,
+                     "batching_requests_total":  1260,
+                     "batcher_requests_submitted":  1260,
+                     "batches_collected_total":  696,
+                     "batched_model_calls_total":  696,
+                     "batcher_requests_completed":  1260,
+                     "batching_requests_successful":  1260
+                 },
+    "gauges":  {
+                   "requests_in_flight":  0.0,
+                   "active_batch_size":  0
+               },
+    "distributions":  {
+                          "model_warmup_duration_ms":  {
+                                                           "sample_count":  1,
+                                                           "mean":  4424.700099974871,
+                                                           "min":  4424.700099974871,
+                                                           "max":  4424.700099974871,
+                                                           "p50":  4424.700099974871,
+                                                           "p95":  4424.700099974871,
+                                                           "p99":  4424.700099974871
+                                                       },
+                          "baseline_model_execution_ms":  {
+                                                              "sample_count":  1260,
+                                                              "mean":  8.545061825804176,
+                                                              "min":  3.2664998434484005,
+                                                              "max":  44.96800014749169,
+                                                              "p50":  7.859000004827976,
+                                                              "p95":  14.539700001478195,
+                                                              "p99":  22.333099972456694
+                                                          },
+                          "request_latency_ms":  {
+                                                     "sample_count":  2520,
+                                                     "mean":  46.23990547769363,
+                                                     "min":  3.978000022470951,
+                                                     "max":  208.3402997814119,
+                                                     "p50":  25.836899876594543,
+                                                     "p95":  167.28079970926046,
+                                                     "p99":  192.58909998461604
+                                                 },
+                          "baseline_request_latency_ms":  {
+                                                              "sample_count":  1260,
+                                                              "mean":  69.0296940501809,
+                                                              "min":  3.978000022470951,
+                                                              "max":  208.3402997814119,
+                                                              "p50":  50.76089967042208,
+                                                              "p95":  185.55699987336993,
+                                                              "p99":  198.31759994849563
+                                                          },
+                          "queue_depth_at_submission":  {
+                                                            "sample_count":  1260,
+                                                            "mean":  2.3182539682539685,
+                                                            "min":  1,
+                                                            "max":  18,
+                                                            "p50":  1,
+                                                            "p95":  7,
+                                                            "p99":  13
+                                                        },
+                          "collected_batch_size":  {
+                                                       "sample_count":  696,
+                                                       "mean":  1.8103448275862069,
+                                                       "min":  1,
+                                                       "max":  8,
+                                                       "p50":  1,
+                                                       "p95":  5,
+                                                       "p99":  8
+                                                   },
+                          "batcher_wait_ms":  {
+                                                  "sample_count":  1260,
+                                                  "mean":  8.792860883228954,
+                                                  "min":  0.07200008258223534,
+                                                  "max":  174.40810007974505,
+                                                  "p50":  6.417399737983942,
+                                                  "p95":  19.96879978105426,
+                                                  "p99":  29.17350037023425
+                                              },
+                          "model_batch_size":  {
+                                                   "sample_count":  696,
+                                                   "mean":  1.8103448275862069,
+                                                   "min":  1,
+                                                   "max":  8,
+                                                   "p50":  1,
+                                                   "p95":  5,
+                                                   "p99":  8
+                                               },
+                          "batched_model_execution_ms":  {
+                                                             "sample_count":  696,
+                                                             "mean":  10.991183197896543,
+                                                             "min":  3.9088004268705845,
+                                                             "max":  177.06070002168417,
+                                                             "p50":  9.90439997985959,
+                                                             "p95":  18.27150024473667,
+                                                             "p99":  28.83390011265874
+                                                         },
+                          "batching_request_latency_ms":  {
+                                                              "sample_count":  1260,
+                                                              "mean":  23.45011690520637,
+                                                              "min":  8.723400067538023,
+                                                              "max":  188.14900005236268,
+                                                              "p50":  21.11259987577796,
+                                                              "p95":  40.118000004440546,
+                                                              "p99":  55.19620003178716
+                                                          }
+                      },
+    "cache":  {
+                  "enabled":  true,
+                  "capacity":  1024,
+                  "size":  0,
+                  "hits":  0,
+                  "misses":  0,
+                  "evictions":  0,
+                  "hit_rate":  0.0
+              },
+    "batcher":  {
+                    "queue_depth":  0,
+                    "max_queue_size":  128,
+                    "max_batch_size":  8,
+                    "max_wait_ms":  5.0,
+                    "accepting_requests":  true
+                },
+    "configuration":  {
+                          "request_timeout_ms":  30000.0,
+                          "warmup_enabled":  true,
+                          "warmup_runs":  3,
+                          "cache_enabled":  true,
+                          "cache_capacity":  1024
+                      }
+}

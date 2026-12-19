@@ -1,0 +1,34 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Testing artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE settings
+.vscode/
+.idea/
+
+# Model weights and local caches
+*.safetensors
+*.pt
+*.pth
+.cache/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Log files
+*.log
