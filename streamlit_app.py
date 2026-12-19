@@ -3,6 +3,7 @@ import os
 import time
 import socket
 import threading
+import uuid
 
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
@@ -116,7 +117,7 @@ a, b, c, d = st.columns(4)
 a.metric("Benchmarked requests", "27,050")
 b.metric("Batching speedup", "1.91×")
 c.metric("Caching speedup", "8.29×")
-d.metric("Automated tests", "33/33")
+d.metric("Automated tests", "40/40")
 
 st.caption(
     "Historical local benchmark results. "
@@ -237,12 +238,12 @@ with concurrent:
 
     if st.button("Run concurrent experiment"):
 
+        run_id = uuid.uuid4().hex
+
         inputs = [
-
-            f"This is a wonderful experience. Request {i}"
+            f"This is a wonderful experience. Experiment {run_id}, request {i}."
             if workload == "Distinct inputs"
-            else "InferenceFlow is an excellent system."
-
+            else f"InferenceFlow is an excellent system. Experiment {run_id}."
             for i in range(count)
         ]
 

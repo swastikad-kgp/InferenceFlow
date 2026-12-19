@@ -7,6 +7,50 @@
 ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 ![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?logo=prometheus&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Launch_InferenceFlow-16A34A?logo=streamlit&logoColor=white)](https://inferenceflow-swastika.streamlit.app/)
+
+## Interactive Live Demo
+
+**[Launch InferenceFlow](https://inferenceflow-swastika.streamlit.app/)**
+
+InferenceFlow includes a publicly hosted interactive dashboard designed to demonstrate its inference serving architecture, optimization strategies, and runtime behavior.
+
+The dashboard communicates with the actual FastAPI inference engine through HTTP requests, rather than using simulated predictions or bypassing the serving layer.
+
+| Dashboard module | Functionality |
+|---|---|
+| Inference Playground | Execute sentiment classification using baseline inference, dynamic batching, or cached inference. |
+| Concurrency Lab | Generate concurrent workloads containing distinct or identical inputs and measure throughput and latency. |
+| Live Metrics | Inspect request counters, model executions, queue depth, cache hit rates, and single-flight activity. |
+| Benchmarks | Explore historical performance results and experimental comparisons. |
+
+### Deployment Architecture
+
+```mermaid
+flowchart TD
+    A[User Browser] --> B[Streamlit Dashboard]
+    B -->|HTTP requests over loopback| C[FastAPI Inference Engine]
+    C --> D[Baseline Inference]
+    C --> E[Dynamic Batcher]
+    C --> F[LRU Cache and Single-flight]
+    F -->|Cache miss| E
+    D --> G[Model Registry]
+    E --> G
+    G --> H[DistilBERT Model]
+    C --> I[Runtime Metrics]
+    I --> B
+
+```
+
+The public demo is hosted on Streamlit Community Cloud using a CPU-only PyTorch environment. The dashboard and FastAPI backend run within the same hosted application.
+
+### Deployment Limitations
+
+- Initial inference may experience higher latency due to cold model loading.
+- Cloud performance may differ from historical local benchmarks.
+- The in-memory cache and runtime metrics are shared across visitors and reset when the application restarts.
+- The demonstration is intended for non-sensitive sample inputs and experimental workloads, not production traffic.
 
 ## Overview
 
@@ -33,7 +77,7 @@ Each strategy is exposed through a dedicated REST API endpoint, enabling control
 | Identical concurrent requests consolidated | 50 into 1 |
 | Redundant inference inputs eliminated in single-flight experiment | 98% |
 | Successful measured requests across benchmark experiments | 27,050 |
-| Automated tests passed locally | 33/33 |
+| Automated tests passed locally | 40/40 |
 
 These results were obtained from controlled local benchmark experiments. Performance improvements depend on concurrency, workload characteristics, cache hit rate, hardware, and batching configuration.
 
@@ -325,6 +369,14 @@ These results are reported separately from the final comparison because they wer
 
 ### 3. Cache Performance
 
+Reproduce the recorded workload configurations using:
+
+- Final benchmark: `python benchmarks/cache_benchmark.py --profile final`
+- Exploratory benchmark: `python benchmarks/cache_benchmark.py --profile exploratory`
+
+Run these against an isolated local server using the documented experimental settings.
+
+
 Cache experiments evaluated the relationship between cache hit rate, concurrency, and inference performance.
 
 The final cache benchmark covered:
@@ -448,6 +500,21 @@ The server will be available at:
 - Alternative API documentation: http://127.0.0.1:8000/redoc
 - Health check: http://127.0.0.1:8000/health
 
+### Run the Interactive Dashboard Locally
+
+After installing runtime and development dependencies:
+
+```bash
+python -m pip install streamlit==1.68.0
+python -m streamlit run streamlit_app.py
+```
+
+Open http://localhost:8501 in your browser.
+
+The dashboard starts its own FastAPI backend in a background thread.
+
+The cloud deployment uses Python 3.12, demo/streamlit_app.py and demo/requirements.txt.
+
 ### Docker Deployment
 
 Build the Docker image:
@@ -528,9 +595,9 @@ The latency field represents internal inference-path latency rather than complet
 ### Example API Request
 
 ```python
-import requests
+import httpx
 
-response=requests.post(
+response=httpx.post(
     "http://127.0.0.1:8000/predict/cached",
     json={
         "model":"sentiment",
@@ -650,7 +717,7 @@ This allows accepted inference work to complete under normal shutdown conditions
 
 ## Automated Testing
 
-The project includes 33 automated tests covering concurrency, correctness, and lifecycle behavior.
+The project includes 40 automated tests covering concurrency, correctness, and lifecycle behavior.
 
 | Test module | Coverage |
 |---|---|
@@ -659,6 +726,9 @@ The project includes 33 automated tests covering concurrency, correctness, and l
 | `test_metrics.py` | Metrics collection and exposition |
 | `test_shutdown.py` | Worker availability and graceful shutdown |
 | `test_warmup.py` | Startup model initialization and warmup behavior |
+| `test_worker_recovery.py` | Recovery from unexpected worker termination |
+| `test_configuration_health.py` | Configuration validation and HTTP health checks |
+| `test_integration.py` | LRU eviction, concurrent model loading, and HTTP inference integration |
 
 Run the complete test suite:
 
@@ -669,7 +739,7 @@ python -m unittest discover -s tests -v
 Latest local test result:
 
 ```text
-Ran 33 tests
+Ran 40 tests
 OK
 ```
 
@@ -707,7 +777,9 @@ The CI workflow validates application changes and container build compatibility.
 | Hugging Face Transformers | Pretrained model and tokenizer integration |
 | AsyncIO | Asynchronous request scheduling and coordination |
 | Threading | Synchronized model and cache access |
-| HTTPX | Concurrent benchmark clients |
+| HTTPX | Benchmark clients and dashboard-to-backend communication |
+| Streamlit | Interactive inference and observability dashboard |
+| Streamlit Community Cloud | Public CPU-based demo hosting |
 | NumPy and Pandas | Benchmark data processing |
 | Matplotlib | Performance visualization |
 | Prometheus | Monitoring-compatible metrics exposition |
@@ -730,6 +802,10 @@ InferenceFlow/
 ├── .github/
 │   └── workflows/
 │       └── ci.yml            # Continuous integration
+├── streamlit_app.py          # Interactive dashboard
+├── demo/                     # Cloud deployment
+│   ├── streamlit_app.py      # Cloud launcher
+│   └── requirements.txt     # Cloud dependencies
 ├── main.py                   # Application entry point
 ├── Dockerfile                # Container build configuration
 ├── .dockerignore

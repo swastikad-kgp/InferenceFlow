@@ -1,5 +1,6 @@
 
 import asyncio
+import math
 import time
 import uuid
 
@@ -44,9 +45,9 @@ class DynamicBatcher:
                 "Batch size must be positive"
             )
 
-        if max_wait_ms <= 0:
+        if not math.isfinite(max_wait_ms) or max_wait_ms <= 0:
             raise ValueError(
-                "Waiting time must be positive"
+                "Waiting time must be finite and positive"
             )
 
         if max_queue_size < 1:
@@ -415,6 +416,34 @@ class DynamicBatcher:
 
             self.accepting_requests = False
 
+    def _on_worker_done(self, worker: asyncio.Task) -> None:
+
+        if not worker.cancelled():
+            worker.exception()
+
+        if self.worker_task is not worker:
+            return
+
+        self.accepting_requests = False
+
+        while True:
+
+            try:
+                item = self.queue.get_nowait()
+            except asyncio.QueueEmpty:
+                break
+
+            try:
+                if not item.future.done():
+                    item.future.set_exception(
+                        BatcherOverloadedError(
+                            "Inference worker unavailable"
+                        )
+                    )
+                    metrics.increment("batcher_requests_failed")
+            finally:
+                self.queue.task_done()
+
     async def start(self) -> None:
 
         if (
@@ -426,6 +455,7 @@ class DynamicBatcher:
         self.worker_task = asyncio.create_task(
             self._worker()
         )
+        self.worker_task.add_done_callback(self._on_worker_done)
 
         self.accepting_requests = True
 

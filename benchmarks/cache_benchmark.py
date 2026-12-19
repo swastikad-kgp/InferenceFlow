@@ -1,5 +1,6 @@
 
 import asyncio
+import argparse
 import time
 import math
 import statistics
@@ -417,4 +418,21 @@ async def main():
     print(f"Results saved to: {output_path}")
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--profile",
+        choices=["exploratory", "final"],
+        default="exploratory",
+        help="Benchmark workload configuration"
+    )
+    args = parser.parse_args()
+
+    if args.profile == "final":
+        HIT_RATES = [0, 50, 100]
+        CONCURRENCY_LEVELS = [1, 10]
+
+    print(f"Benchmark profile: {args.profile}")
+    print(f"Hit rates: {HIT_RATES}")
+    print(f"Concurrency levels: {CONCURRENCY_LEVELS}")
+
     asyncio.run(main())

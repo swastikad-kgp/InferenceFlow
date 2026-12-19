@@ -3,7 +3,7 @@ import os
 import time
 
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, HTTPException
 from contextlib import asynccontextmanager
 
 from app.api.routes import (
@@ -181,7 +181,15 @@ def root():
 
 
 @app.get("/health")
-def health():
+async def health():
+
+    worker = batcher.worker_task
+
+    if not batcher.accepting_requests or worker is None or worker.done():
+        raise HTTPException(
+            status_code=503,
+            detail="Inference worker unavailable"
+        )
 
     return {"status": "healthy"}
 
