@@ -855,3 +855,11 @@ InferenceFlow explores how systems engineering techniques can improve machine le
 Through dynamic batching, caching, concurrent request deduplication, bounded scheduling, and runtime observability, the project demonstrates measurable performance improvements while explicitly documenting the associated engineering trade-offs.
 
 The implementation combines asynchronous programming, machine learning inference, concurrency control, performance benchmarking, automated testing, and containerized deployment within a unified serving architecture.
+
+## Author
+
+Swastika Dash
+
+Indian Institute of Technology Kharagpur
+
+A personal research and learning project exploring machine learning inference systems, concurrent request processing, performance optimization and reliable model serving through systems engineering, experimental benchmarking and empirical evaluation.
